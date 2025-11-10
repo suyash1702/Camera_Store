@@ -1,0 +1,43 @@
+.App {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+.App::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 70%, rgba(14, 165, 233, 0.18) 0%, transparent 55%),
+    radial-gradient(circle at 85% 25%, rgba(129, 140, 248, 0.2) 0%, transparent 50%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(148, 163, 184, 0.045) 0px,
+      rgba(148, 163, 184, 0.045) 1px,
+      transparent 1px,
+      transparent 90px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.045) 0px,
+      rgba(148, 163, 184, 0.045) 1px,
+      transparent 1px,
+      transparent 90px
+    );
+}
+
+.App::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(8, 47, 73, 0.4) 0%, transparent 60%);
+  mix-blend-mode: screen;
+}
+

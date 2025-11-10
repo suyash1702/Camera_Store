@@ -1,0 +1,134 @@
+.promo-banner {
+  position: relative;
+  padding: 5rem 1.5rem;
+  text-align: center;
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+.promo-banner::before,
+.promo-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.promo-banner::before {
+  background:
+    linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(147, 51, 234, 0.22)),
+    repeating-linear-gradient(
+      45deg,
+      rgba(56, 189, 248, 0.08) 0px,
+      rgba(56, 189, 248, 0.08) 2px,
+      transparent 2px,
+      transparent 18px
+    );
+  opacity: 0.9;
+  mix-blend-mode: screen;
+}
+
+.promo-banner::after {
+  background: radial-gradient(circle at 50% 50%, rgba(15, 118, 110, 0.3) 0%, transparent 60%);
+  filter: blur(60px);
+  animation: glowPulse 6s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+.promo-content {
+  position: relative;
+  z-index: 1;
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 3rem 2.5rem;
+  border-radius: 32px;
+  background: rgba(8, 15, 34, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 30px 90px rgba(59, 130, 246, 0.38);
+  backdrop-filter: blur(12px);
+}
+
+.promo-title {
+  font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.promo-text {
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+  line-height: 1.9;
+}
+
+.promo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.promo-btn {
+  padding: 0.9rem 2.8rem;
+  border-radius: 16px;
+  border: none;
+  background: var(--accent-gradient);
+  color: var(--bg-main);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 22px 60px rgba(56, 189, 248, 0.35);
+}
+
+.promo-btn:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 30px 75px rgba(59, 130, 246, 0.45);
+}
+
+.promo-btn-alt {
+  background: rgba(8, 15, 34, 0.75);
+  color: var(--text-primary);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  box-shadow: 0 16px 48px rgba(8, 47, 73, 0.35);
+}
+
+.promo-btn-alt:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgba(125, 211, 252, 0.75);
+  box-shadow: 0 22px 60px rgba(125, 211, 252, 0.35);
+}
+
+@media (max-width: 768px) {
+  .promo-content {
+    padding: 2.5rem 1.75rem;
+  }
+
+  .promo-actions {
+    flex-direction: column;
+  }
+
+  .promo-btn,
+  .promo-btn-alt {
+    width: 100%;
+  }
+}
+
