@@ -8,7 +8,11 @@ const Categories = () => {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const response = await axios.get('/api/categories');
+        const apiBaseUrl = process.env.REACT_APP_API_URL;
+        const categoriesEndpoint = apiBaseUrl
+          ? `${apiBaseUrl.replace(/\/$/, '')}/api/categories`
+          : '/api/categories';
+        const response = await axios.get(categoriesEndpoint);
         setCategories(response.data);
       } catch (error) {
         setCategories([

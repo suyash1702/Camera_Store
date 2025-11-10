@@ -15,7 +15,11 @@ const FeaturedProducts = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await axios.get('/api/products');
+        const apiBaseUrl = process.env.REACT_APP_API_URL;
+        const productsEndpoint = apiBaseUrl
+          ? `${apiBaseUrl.replace(/\/$/, '')}/api/products`
+          : '/api/products';
+        const response = await axios.get(productsEndpoint);
         setProducts(response.data.slice(0, 4));
       } catch (error) {
         setProducts([

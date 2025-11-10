@@ -66,19 +66,21 @@ const Header = () => {
                 onMouseEnter={() => setActiveMenu(index)}
                 onMouseLeave={() => setActiveMenu(null)}
               >
-                <a href="#" className="nav-link">{item.name}</a>
+                <button type="button" className="nav-link">
+                  {item.name}
+                </button>
                 {activeMenu === index && (
                   <div className="mega-menu">
                     <div className="mega-menu-content">
                       <div className="mega-menu-grid">
                         {item.submenu.map((subItem, subIndex) => (
-                          <a
+                          <button
                             key={subIndex}
-                            href={subItem.link}
+                            type="button"
                             className="mega-menu-item"
                           >
                             {subItem.name}
-                          </a>
+                          </button>
                         ))}
                       </div>
                     </div>
